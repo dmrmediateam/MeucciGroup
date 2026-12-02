@@ -20,6 +20,8 @@ export interface GalleryCard {
   description?: string;
   href: string;
   image: string;
+  /** CSS object-position for the card crop, e.g. "left center" to keep a subject in frame */
+  imagePosition?: string;
 }
 
 export interface Listing {
@@ -92,6 +94,8 @@ export interface SubPage {
   gallery?: { src: string; alt?: string; caption?: string; credit?: string }[];
   /** Small photo credit over the hero (CC-licensed images) */
   heroCredit?: string;
+  /** CSS object-position for the banner crop, e.g. "center 30%" to keep faces in frame */
+  heroPosition?: string;
 }
 
 export interface SiteContent {
@@ -769,6 +773,7 @@ export const site: SiteContent = {
       title: "Meet Mike Meucci",
       preTitle: "A Good Person to Call",
       heroImage: "/photos/mike-community.jpg",
+      heroPosition: "center 32%",
       intro: [
         "Mike Meucci is a real estate advisor with Engel & Völkers Sun Valley. He is the kind of agent people describe as genuine: easy to talk to, straight with you, and glad to be of help whether or not there is a deal in it.",
       ],
@@ -861,6 +866,7 @@ export const site: SiteContent = {
       cta: "Buying in the Valley",
       href: "/buy",
       image: "/photos/baldy-skier.jpg",
+      imagePosition: "left center",
     },
     {
       preTitle: "For Sellers",
@@ -921,6 +927,7 @@ export const site: SiteContent = {
       description: "Sixty miles north over Galena Summit: the Sawtooths, Redfish Lake, and the headwaters of the Salmon River.",
       href: "/stanley",
       image: "/photos/stanley-redfish-canyon.jpg",
+      imagePosition: "center 62%",
       coords: { lat: 44.2163, lng: -114.9328 },
     },
   ],

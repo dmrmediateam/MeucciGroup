@@ -4,6 +4,8 @@ import type { SiteContent, SubPage } from "@/content/site";
 import type { ListingSummary } from "@/lib/idx/types";
 import { formatPrice } from "@/lib/idx/display";
 import { toMapListings } from "@/lib/mapData";
+import { localImageRatio } from "@/lib/imageSize";
+import type { CSSProperties } from "react";
 
 /* ==========================================================================
    Area page body (type: "area"). Sits under the shared banner hero:
@@ -98,9 +100,14 @@ export default function AreaPage({
       {page.gallery && page.gallery.length > 0 && (
         <section className="solid-section">
           <div className="lp-container">
-            <div className={`area-gallery area-gallery--${Math.min(page.gallery.length, 3)} reveal`}>
+            {/* Justified row: each photo's width follows its own proportions, so nothing is cropped */}
+            <div className="area-gallery reveal">
               {page.gallery.slice(0, 3).map((photo, i) => (
-                <figure className="area-gallery__item" key={photo.src}>
+                <figure
+                  className="area-gallery__item"
+                  key={photo.src}
+                  style={{ "--ratio": localImageRatio(photo.src).toFixed(4) } as CSSProperties}
+                >
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img src={photo.src} alt={photo.alt ?? ""} loading={i === 0 ? "eager" : "lazy"} />
                   {(photo.caption || photo.credit) && (
@@ -226,7 +233,7 @@ export default function AreaPage({
                   <a className="area-more__card reveal" data-delay={(i % 4) * 80 || undefined} href={town.href} key={town.title}>
                     <span className="area-more__media">
                       {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img src={town.image} alt="" loading="lazy" />
+                      <img src={town.image} alt="" loading="lazy" style={town.imagePosition ? { objectPosition: town.imagePosition } : undefined} />
                     </span>
                     <span className="area-more__name">{town.title}</span>
                     {town.description && <span className="area-more__desc">{town.description}</span>}

@@ -168,7 +168,7 @@ function GallerySection({
                   <a className="gallery-card gallery-card--overlay gallery-card--short" href={card.href}>
                     <div className="gallery-card__preview">
                       {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img src={card.image} alt="" loading="lazy" />
+                      <img src={card.image} alt="" loading="lazy" style={card.imagePosition ? { objectPosition: card.imagePosition } : undefined} />
                     </div>
                     <div className="gallery-card__veil"></div>
                     <div className="gallery-card__panel">
@@ -180,7 +180,7 @@ function GallerySection({
                   <a className={`gallery-card${columns === 2 ? " gallery-card--short" : ""}`} href={card.href}>
                     <div className="gallery-card__preview">
                       {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img src={card.image} alt="" loading="lazy" />
+                      <img src={card.image} alt="" loading="lazy" style={card.imagePosition ? { objectPosition: card.imagePosition } : undefined} />
                     </div>
                     <div className="gallery-card__label">
                       <div className="gallery-card__text">

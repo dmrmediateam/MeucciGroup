@@ -49,7 +49,7 @@ export default function SubPageView({
       <section className="video-section video-section--banner">
         <div className="video-wrapper">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={page.heroImage} alt="" />
+          <img src={page.heroImage} alt="" style={page.heroPosition ? { objectPosition: page.heroPosition } : undefined} />
         </div>
         <div className="overlay-component"></div>
         <div className="middle-content-wrapper">
