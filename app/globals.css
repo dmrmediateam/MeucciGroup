@@ -5382,3 +5382,176 @@ html, body, button, input, select, textarea {
   .area-more__desc { display: none; }
   .area-cta__portrait { width: 96px; height: 96px; }
 }
+
+
+/* ==========================================================================
+   Blog (/blog, /blog/[slug]) — Sanity-backed market insights
+   ========================================================================== */
+
+.blog-index { padding-top: 28px; }
+
+.blog-empty { max-width: 560px; }
+.blog-empty p { margin-top: 14px; font-size: 15px; line-height: 1.9; color: #5d5d60; }
+.blog-empty a { color: var(--navy); text-decoration: underline; }
+
+.blog-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 44px 28px;
+}
+
+.blog-card { display: block; }
+
+.blog-card__media {
+  aspect-ratio: 3 / 2;
+  overflow: hidden;
+  background: #ece9e4;
+}
+
+.blog-card__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.75s ease-out;
+}
+
+.blog-card:hover .blog-card__media img { transform: scale(1.05); }
+
+.blog-card__nophoto { width: 100%; height: 100%; background: linear-gradient(135deg, #ece9e4, #dcd7cf); }
+
+.blog-card__body { padding-top: 18px; }
+
+.blog-card__category {
+  display: block;
+  font-family: var(--body-font);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  color: var(--taupe);
+  margin-bottom: 8px;
+}
+
+.blog-card__title {
+  font-family: var(--display-font);
+  font-weight: 500;
+  font-size: 23px;
+  line-height: 1.25;
+  color: #1c1c1c;
+  transition: color 0.25s ease;
+}
+
+.blog-card:hover .blog-card__title { color: var(--navy); }
+
+.blog-card__excerpt {
+  margin-top: 10px;
+  font-size: 14px;
+  line-height: 1.8;
+  color: #5d5d60;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.blog-card__meta {
+  display: block;
+  margin-top: 12px;
+  font-size: 11.5px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: #9a948c;
+}
+
+/* ---- post ---- */
+
+.blog-post { padding-bottom: clamp(70px, 8vw, 110px); }
+
+.blog-post__head { max-width: 760px; padding-top: clamp(130px, 14vw, 170px); }
+
+.blog-post__back {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--taupe);
+  border-bottom: 1px solid currentColor;
+  padding-bottom: 3px;
+  margin-bottom: 28px;
+}
+
+.blog-post__title {
+  font-family: var(--display-font);
+  font-weight: 400;
+  font-size: clamp(32px, 4.4vw, 54px);
+  line-height: 1.1;
+  color: #161616;
+}
+
+.blog-post__meta {
+  margin-top: 16px;
+  font-size: 12px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: #9a948c;
+}
+
+.blog-post__cover { max-width: 1060px; margin-top: clamp(32px, 4vw, 54px); }
+.blog-post__cover img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+
+.blog-post__body {
+  max-width: 760px;
+  margin-top: clamp(36px, 4.5vw, 60px);
+  font-size: 16.5px;
+  line-height: 1.9;
+  color: #3a3a3c;
+}
+
+.blog-post__body p { margin-bottom: 1.4em; }
+.blog-post__body h2 {
+  font-family: var(--display-font);
+  font-weight: 500;
+  font-size: 28px;
+  line-height: 1.25;
+  color: #1c1c1c;
+  margin: 1.8em 0 0.7em;
+}
+.blog-post__body h3 {
+  font-family: var(--heading-font);
+  font-size: 17px;
+  letter-spacing: 0.5px;
+  color: #1c1c1c;
+  margin: 1.6em 0 0.6em;
+}
+.blog-post__body a { color: var(--navy); text-decoration: underline; }
+.blog-post__body ul, .blog-post__body ol { margin: 0 0 1.4em 1.3em; }
+.blog-post__body li { margin-bottom: 0.5em; list-style: disc; }
+.blog-post__body ol li { list-style: decimal; }
+.blog-post__body blockquote {
+  border-left: 2px solid var(--navy);
+  padding-left: 20px;
+  margin: 1.6em 0;
+  font-family: var(--display-font);
+  font-size: 20px;
+  line-height: 1.6;
+  color: #2b2b2b;
+}
+.blog-post__image { width: 100%; height: auto; margin: 1.8em 0; }
+
+.blog-post__cta {
+  max-width: 760px;
+  margin-top: clamp(40px, 5vw, 64px);
+  padding-top: 28px;
+  border-top: 1px solid rgba(28, 28, 28, 0.12);
+}
+.blog-post__cta p { font-size: 15px; color: #5d5d60; }
+.blog-post__cta a { color: var(--navy); text-decoration: underline; }
+
+@media (max-width: 1024px) {
+  .blog-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 640px) {
+  .blog-grid { grid-template-columns: 1fr; gap: 40px; }
+}

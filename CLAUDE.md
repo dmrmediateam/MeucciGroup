@@ -224,6 +224,37 @@ The organic /buy and /sell pages stay separate and indexable. A branded 404
 (real 404 status + noindex) offers search, main sections, and the agent's
 phone; unknown listing URLs never soft-404.
 
+## Blog + client dashboard (Sanity, ships preinstalled)
+
+The template ships the DMR client portal (sanity/dmr-dashboard, lib/dmr,
+lib/tracking, /client-portal, /api/dmr, /api/track) AND a Sanity blog, so a
+new client repo needs a Sanity project, not an install:
+
+- `/blog` and `/blog/[slug]` render posts from Sanity (lib/blog.ts) with
+  BlogPosting JSON-LD, canonical/OG metadata and sitemap entries. With no
+  Sanity configured, /blog shows a "Stories Coming Soon" state and the site
+  still builds.
+- The Studio has two workspaces on ONE private dataset: `/dashboard` (the
+  DMR reporting + lead-activity dashboard; the landing screen after login)
+  and `/content` (blog posts). The dataset must stay PRIVATE - it holds
+  lead and visitor data - so the site reads posts server-side with
+  SANITY_API_TOKEN; never make it public.
+- `/studio` 301-redirects to the hosted Studio
+  (`https://<studioHost>.sanity.studio`); `/client-portal` is the branded
+  sign-in page clients get.
+- Per-client values live in `sanity/dmr-client.ts` (name, projectId,
+  studioHost, siteUrl - marked CLIENT). Setup per client:
+  1. `npx sanity init -y --bare --create-project "<Client Name>" --dataset production --organization o0TLPxe4z`
+  2. Make the dataset private; fill projectId in sanity/dmr-client.ts and
+     add the client to client-portal/clients.json.
+  3. Create an EDITOR token; set NEXT_PUBLIC_SANITY_PROJECT_ID,
+     NEXT_PUBLIC_SANITY_DATASET and SANITY_API_TOKEN in Vercel.
+  4. `npm run dmr:seed`, then `npm run sanity:deploy` (pin the printed
+     appId in sanity.cli.ts) and invite the client.
+- Managed portal files are updated from the client-portal repo by
+  `tools/sync.mjs`; never hand-edit `sanity/dmr-dashboard/`, `lib/dmr/`,
+  `lib/tracking/`, `app/api/dmr/` or `app/client-portal/` in a client repo.
+
 ## Lead handling (ships wired)
 
 All four lead forms (footer newsletter, connect, listing enquiry, valuation
@@ -305,6 +336,9 @@ template with ONE homepage variant baked in:
    + poster).
 6. (10 min) Verify (build, screenshots, link check), push. Create the
    Vercel project on the repo; set meta.siteUrl and the IDX env vars.
+7. (5 min) Sanity: create the client's project + private dataset, fill
+   sanity/dmr-client.ts, set the Sanity env vars, `npm run dmr:seed`,
+   `npm run sanity:deploy` (see the Blog + client dashboard section).
 
 Never customize a client inside this template repo. This repo keeps all
 three variants, the demo config, and the preview routes; client repos

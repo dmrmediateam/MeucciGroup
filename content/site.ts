@@ -417,6 +417,7 @@ export const site: SiteContent = {
       { label: "Buy a Home", href: "/buy" },
       { label: "Sell Your Home", href: "/sell" },
       { label: "The Valley", href: "/the-valley" },
+      { label: "Blog", href: "/blog" },
       { label: "Let's Connect", href: "/connect" },
     ],
   },
@@ -974,6 +975,7 @@ export const site: SiteContent = {
       { label: "Buy a Home", href: "/buy" },
       { label: "Sell Your Home", href: "/sell" },
       { label: "The Valley", href: "/the-valley" },
+      { label: "Blog", href: "/blog" },
       { label: "Let's Connect", href: "/connect" },
     ],
     socials: [

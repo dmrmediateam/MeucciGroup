@@ -16,6 +16,8 @@ const nextConfig = {
       // Sun Valley MLS photos (Spark Platform / FBS)
       { protocol: "https", hostname: "cdn.photos.sparkplatform.com" },
       { protocol: "https", hostname: "**.sparkplatform.com" },
+      // FlexMLS image CDN: the same feed started serving some photos from here (Dec 2026)
+      { protocol: "https", hostname: "**.flexmls.cloud" },
       // Demo placeholder listings (content/demoListings.ts); remove with them.
       { protocol: "https", hostname: "images.unsplash.com" },
     ],

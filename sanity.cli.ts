@@ -1,0 +1,22 @@
+import { defineCliConfig } from 'sanity/cli'
+import { DMR_CLIENT, SANITY_DATASET, SANITY_PROJECT_ID } from './sanity/dmr-client'
+
+/**
+ * `studioHost` is the hosted Studio address: https://<studioHost>.sanity.studio
+ * Deploy with `npm run sanity:deploy` (pushing code does NOT update it).
+ */
+export default defineCliConfig({
+  api: {
+    projectId: SANITY_PROJECT_ID,
+    dataset: SANITY_DATASET,
+  },
+  studioHost: DMR_CLIENT.studioHost,
+  deployment: {
+    // Pinned after the first `sanity deploy` so later deploys never prompt.
+    appId: 'fkijgml1mecr3g6hghfkiwli',
+    // Auto-updates keep the hosted Studio on the latest Sanity without a
+    // redeploy. Left off because the version check crashes the build on this
+    // dependency set; turn it back on once that is fixed upstream.
+    autoUpdates: false,
+  },
+})

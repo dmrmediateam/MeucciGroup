@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { isSpam } from "@/lib/spam-filter";
 import { emailAgent, emailLead, smsAgent } from "@/lib/leads/notify";
-import { LEAD_CAPTURED_COOKIE } from "@/lib/leads/captured";
+import { LEAD_COOKIE } from "@/lib/leads/captured";
 import { VISITOR_COOKIE } from "@/lib/tracking/visitor";
 import { identify } from "@/lib/tracking/store";
 import { site } from "@/content/site";
@@ -153,7 +153,7 @@ export async function POST(request: Request) {
    * Any successful lead on any form sets it, not just the gate's own.
    */
   response.cookies.set({
-    name: LEAD_CAPTURED_COOKIE,
+    name: LEAD_COOKIE,
     value: "1",
     maxAge: 60 * 60 * 24 * 400, // 400 days: the browser cap for Set-Cookie
     path: "/",
