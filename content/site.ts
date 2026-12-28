@@ -389,6 +389,8 @@ export const site: SiteContent = {
   analytics: {
     // Mike's Google Ads account (sunvalleyskihaus.com, 211-240-3088)
     googleAdsId: "AW-18567483938",
+    // GA4 property "Mike Meucci" (571853360) in the DMR Media Analytics account
+    ga4Id: "G-GXWD4K7KBE",
     // "Website Conversion (Dynamic Value)", the one action every lead form reports to
     leadConversionLabel: "tq1ECOW6k9cdEKKk1ZVF",
     // Zillow, Blaine County median sale price ($914K, May 2026), rounded
