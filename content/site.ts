@@ -157,8 +157,17 @@ export interface SiteContent {
     googleAdsId?: string;
     /** GA4 measurement id, e.g. "G-XXXXXXXXXX" */
     ga4Id?: string;
-    /** Maps our semantic events to Google Ads conversion labels */
-    conversions?: Partial<Record<string, string>>;
+    /**
+     * Label of the ONE Google Ads lead conversion every lead form reports to
+     * (the part after the slash in send_to "AW-…/label"). Values per form
+     * are set in lib/analytics.ts.
+     */
+    leadConversionLabel?: string;
+    /**
+     * Market median home price, used to value a lead that carries no home
+     * price of its own (the sell-page valuation wizard, "Not sure" bands).
+     */
+    defaultHomeValue?: number;
   };
   hero: {
     preTitle: string;
@@ -372,11 +381,18 @@ export const site: SiteContent = {
     decal: "/brand/decal.svg",
   },
   meta: {
-    // TODO: set to the production domain before launch
-    siteUrl: "https://meucci-group.vercel.app",
+    siteUrl: "https://www.sunvalleyskihouse.com",
     title: "Sun Valley Real Estate – Mike Meucci, Engel & Völkers Sun Valley",
     description:
       "Homes in Sun Valley, Ketchum, Hailey, Bellevue and Stanley, Idaho with Mike Meucci of Engel & Völkers Sun Valley. Local knowledge, a personal approach, and a call back the same day.",
+  },
+  analytics: {
+    // Mike's Google Ads account (sunvalleyskihaus.com, 211-240-3088)
+    googleAdsId: "AW-18567483938",
+    // "Website Conversion (Dynamic Value)", the one action every lead form reports to
+    leadConversionLabel: "tq1ECOW6k9cdEKKk1ZVF",
+    // Zillow, Blaine County median sale price ($914K, May 2026), rounded
+    defaultHomeValue: 900_000,
   },
   hero: {
     preTitle: "Sun Valley · Ketchum · Hailey · Bellevue · Stanley",
@@ -809,9 +825,9 @@ export const site: SiteContent = {
     },
   ],
   listingGate: {
-    enabled: false,
+    enabled: true,
     freeViews: 0,
-    dismissible: true,
+    dismissible: false,
     heading: "See the full property details",
     subheading:
       "Tell Mike where to send the details and he will follow up with photos, disclosures, and anything the MLS does not show.",
